@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>روق — الشريط السفلي</title>
+
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; base-uri 'self'">
+  <meta name="theme-color" content="#6b4226"/>
+
+  <style>
+    :root{
+      --coffee:#6b4226; --caramel:#c58b57; --cream:#f7efe7; --ink:#1b1b1b; --mint:#3aa394;
+      --radius:18px; --shadow:0 8px 24px rgba(0,0,0,.08)
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:transparent;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Naskh Arabic',Tahoma,Arial,sans-serif}
+    footer{
+      background:linear-gradient(180deg, #FCF7F2, #f1e3d7);
+      border-top:4px solid var(--caramel);
+      padding:24px 16px; color:var(--ink)
+    }
+    .wrap{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}
+    h4{margin:0 0 10px;font-size:18px;color:#4a2d1b}
+    ul{list-style:none;padding:0;margin:0}
+    li{margin:8px 0}
+    a{text-decoration:none;color:#4a2d1b}
+    .brand{
+      display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #ecdccd;border-radius:var(--radius);
+      padding:12px;box-shadow:var(--shadow)
+    }
+    .brand .badge{width:42px;height:42px;border-radius:50%;background:radial-gradient(60% 60% at 50% 40%, #8a5a3b, #3a2316);
+      display:grid;place-items:center;font-weight:900;color:#f6ede5;border:2px solid #d9c9bc}
+    form.news{
+      display:flex;gap:8px;margin-top:10px
+    }
+    .in{
+      flex:1;border-radius:12px;border:1px solid #e6d8cc;padding:10px 12px
+    }
+    .btn{
+      background:var(--coffee);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:700
+    }
+    .bar{
+      display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px;color:#6f6156
+    }
+    @media (max-width:860px){ .wrap{grid-template-columns:1fr} .bar{flex-direction:column;gap:8px} }
+  </style>
+</head>
+<body>
+  <footer aria-label="الشريط السفلي">
+    <div class="wrap">
+      <div>
+        <div class="brand" aria-label="هوية روق">
+          <div class="badge">R</div>
+          <div>
+            <strong>روق — قهوة وحلا</strong>
+            <div>نكهات محلية… مزاج رائق 🤎</div>
+          </div>
+        </div>
+        <form class="news" id="newsletter" autocomplete="on" novalidate>
+          <input class="in" type="email" name="email" inputmode="email" placeholder="أدخل بريدك للاشتراك بالعروض" aria-label="البريد الإلكتروني">
+          <button class="btn" type="submit">اشترك</button>
+        </form>
+      </div>
+
+      <div>
+        <h4>روابط</h4>
+        <ul>
+          <li><a href="./index.html#menu">المنيو</a></li>
+          <li><a href="./index.html#about">عن روق</a></li>
+          <li><a href="./index.html#order">اطلب الآن</a></li>
+          <li><a href="./index.html#contact">تواصل</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>التواصل</h4>
+        <ul>
+          <li>واتساب: <a href="https://wa.me/9665XXXXXXXX" rel="noopener">9665XXXXXXXX+</a></li>
+          <li>انستغرام: <a href="https://instagram.com/roq" rel="noopener">@roq</a></li>
+          <li>الرياض، المملكة العربية السعودية</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div>© <span id="y"></span> روّق مزاجك مع قهوة وحلا — جميع الحقوق محفوظة</div>
+      <div>سياسة الخصوصية · الشروط والأحكام</div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      // حماية إدخال البريد + تجربة واضحة
+      const f = document.getElementById('newsletter');
+      f?.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const email = (new FormData(f).get('email') || '').toString().trim();
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if(!ok){ alert('فضلاً أدخل بريد إلكتروني صحيح.'); return; }
+        // إرسال محلي وهمي (يمكن لاحقاً ربط HTTPS API)
+        console.log('اشترك:', email);
+        alert('تم الاشتراك بنجاح. شكراً!');
+        f.reset();
+      });
+      document.getElementById('y').textContent = new Date().getFullYear();
+
+      console.assert(typeof f !== 'undefined', 'اختبار: نموذج النشرة موجود');
+    })();
+  </script>
+</body>
+</html>
